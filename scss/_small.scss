@@ -1,0 +1,302 @@
+
+h1, h2, h3 {
+    font-family: "Oswald", sans-serif;
+    font-weight: 700;
+}
+
+
+/* Prevent adjustments of font size after orientation changes in IE on Windows Phone and in iOS.  */
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+/*  Apply a natural box layout model to all elements  */
+* {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+} // end all elements
+
+
+/* --------------------------- BODY --------------------------- */
+body {
+    font-family: $defaultFont;
+    font-weight: $lightWeight;
+    min-width: 320px;
+}
+
+
+/* --------------------------- HEADER --------------------------- */
+#headerWrapper {border-bottom: 1px solid $greyColor;}
+
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: $primaryColor;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.hamburger .close-x {
+    display: none;
+    width: auto;
+    height: auto;
+    font-size: 24px;
+    margin-top: -8px;
+}
+
+.hamburger.open .close-x {
+    display: inline;
+    color: $primaryColor;
+}
+
+.hamburger.open span:nth-child(1) {
+    display: none;
+}
+
+.hamburger.open span:nth-child(2) {
+    display: none;
+}
+
+.hamburger.open span:nth-child(3) {
+    display: none;
+}
+
+header {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    column-gap: $gutter;
+    align-items: center; //vertically
+    padding: .5rem $gutter;
+    span {
+        font-size: 1.6rem;
+        font-weight: $lightWeight;
+        color: $primaryColor;
+    }
+} // end header
+
+.parentHero {
+    border: red dashed 1px;
+    position: relative;
+    img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+    p {
+        position: absolute;
+        background-color: rgba(135, 206, 235, 0.5);
+        top: 50%;
+        left: 0;
+        right: 0;
+        transform: translateY(-50%);
+        margin: 0;
+        padding: 1rem;
+        font-size: 20px;
+        text-align: center;
+        color: white;
+        font-weight: bold;
+    }
+}
+
+h1 {background-color: grey; margin: 0;}
+
+/* --------------------------- CARDS --------------------------- */
+.cards-title {
+    text-align: center;
+    font-size: 2rem;
+    margin: 2rem 0 1rem 0;
+    color: $secondaryColor;
+}
+
+div.cards {
+    padding: $gutter;
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.cards section {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cards section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1rem;
+    display: block;
+}
+
+.cards h3 {
+    margin: 1rem 0 0.5rem 0;
+    color: $primaryColor;
+}
+
+.cards p {
+    color: #666;
+    line-height: $leading;
+    font-size: 0.95rem;
+    margin: 0.5rem 0 1rem 0;
+}
+
+.card-link {
+    display: inline-block;
+    color: $primaryColor;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.card-link:hover {
+    color: $secondaryColor;
+}
+
+
+/* --------------------------- REVIEWS SECTION --------------------------- */
+.reviewWrapper {
+    padding: 2rem $gutter;
+    
+    h2 {
+        text-align: center;
+        margin-bottom: 2rem;
+        font-size: 1.8rem;
+        color: $secondaryColor;
+    }
+    
+    #cards {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+.review-card {
+    background-color: rgba(135, 206, 235, 0.5);
+    border: 1px solid rgba(135, 206, 235, 0.6);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    
+    .review-stars {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .review-comment {
+        font-size: 1rem;
+        color: #333;
+        margin: 0.5rem 0;
+        line-height: $leading;
+        font-style: italic;
+    }
+    
+    .review-name {
+        font-weight: bold;
+        color: $primaryColor;
+        margin: 0.5rem 0 0 0;
+        text-align: right;
+    }
+}
+
+
+/* --------------------------- NAVIGATION STUFF GOES HERE --------------------------- */
+#navWrapper {
+    background-color: #f0f0f0;
+    padding: 0;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav li {
+    flex: 1;
+    text-align: center;
+}
+
+nav a {
+    display: block;
+    padding: 1rem;
+    text-decoration: none;
+    color: $primaryColor;
+    font-weight: $lightWeight;
+    transition: background-color 0.3s ease;
+    border-bottom: 1px solid #ddd;
+}
+
+nav a:hover {
+    background-color: rgba(135, 206, 235, 0.3);
+}
+
+nav li.active a {
+    background-color: rgba(135, 206, 235, 0.5);
+    font-weight: bold;
+}
+
+
+/* --------------------------- MAIN --------------------------- */
+
+
+
+
+
+
+
+
+
+/* --------------------------- MAIN --------------------------- */
+main {
+    h1 {
+        padding: 1rem $gutter.5rem $gutter;
+        font-size: 1.5rem;
+        color: $secondaryColor;
+        font-weight: $lightWeight
+    }
+    p {
+        padding: .5rem $gutter;
+        color: #333;
+        line-height: $leading;
+    }
+}// end main
+
+
+
+/* --------------------------- FOOTER --------------------------- */
+#footerWrapper {
+    background-color: $primaryColor
+} // end footer wrapper
+
+footer {
+    font-size: .85rem;
+    padding: 1rem $gutter;
+    color: $greyColor;
+    text-align: center;
+    line-height: $leading;
+    a {color: $greyColor;}
+}// end footer

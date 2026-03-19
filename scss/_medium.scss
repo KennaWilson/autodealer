@@ -1,0 +1,47 @@
+/* NAVIGATION STUFF GOES HERE  */
+
+/* Hide hamburger menu on medium screens */
+.hamburger {
+    display: none;
+}
+
+/* Navigation visible by default on medium screens */
+#navWrapper {
+    background-color: transparent;
+    padding: 0;
+}
+
+nav ul {
+    display: flex !important;
+    flex-direction: row;
+    justify-content: flex-start;
+    list-style: none;
+    margin: 0;
+    padding: 0 $gutter;
+    flex-wrap: wrap;
+    background-color: #f0f0f0;
+}
+
+nav li {
+    flex: 0 1 auto;
+    text-align: center;
+}
+
+nav a {
+    display: block;
+    padding: 1rem;
+    text-decoration: none;
+    color: $primaryColor;
+    font-weight: $lightWeight;
+    transition: background-color 0.3s ease;
+}
+
+nav a:hover {
+    background-color: rgba(135, 206, 235, 0.3);
+}
+
+nav li.active a {
+    background-color: rgba(135, 206, 235, 0.5);
+    font-weight: bold;
+}
+
